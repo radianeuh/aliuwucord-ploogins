@@ -88,7 +88,7 @@ for examples and inspiration!
 2. Enable publishing to your own plugin repository's builds by setting the `deploy` property
    in your plugin's Gradle buildscript to true:
 
-   `./plugins/MyFirstKotlinPlugin/build.gradle.kts`:
+   `./plugins/CallStats/build.gradle.kts`:
    ```kotlin
    aliucord {
        // ...
@@ -113,9 +113,9 @@ for examples and inspiration!
 
 ## Building from CLI
 
-- On Linux & macOS, run `./gradlew :MyFirstKotlinPlugin:make` to build the plugin.
-  Use `./gradlew MyFirstKotlinPlugin:deployWithAdb` to deploy directly to a connected device.
-- On Windows, use `.\gradlew.bat :MyFirstKotlinPlugin:make` and `.\gradlew.bat MyFirstKotlinPlugin:deployWithAdb`
+- On Linux & macOS, run `./gradlew :CallStats:make` to build the plugin.
+  Use `./gradlew CallStats:deployWithAdb` to deploy directly to a connected device.
+- On Windows, use `.\gradlew.bat :CallStats:make` and `.\gradlew.bat CallStats:deployWithAdb`
   for building and deploying, respectively.
 
 The built plugin will be located at `$PLUGIN_DIR/builds/outputs/$PLUGIN.zip`. Note

@@ -38,10 +38,10 @@ subprojects {
 
     configure<AliucordExtension> {
         // TODO: Change to your name and user ID
-        author("yournamehere", 0L, hyperlink = true)
+        author("Edynia", 1162922822096650280, hyperlink = true)
 
         // TODO: Change to your repository
-        github("https://github.com/Aliucord/plugins-template")
+        github("https://github.com/radianeuh/aliuwucord-ploogins")
     }
 
     configure<KtlintExtension> {
