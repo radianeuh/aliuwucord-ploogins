@@ -102,10 +102,9 @@ class CallStats : Plugin() {
                     fromCache = calls.size
                     cursor = cache.cursor
 
-                    val cutoff = System.currentTimeMillis() - 7L * DAY
-                    val open = cache.calls.filter { it.end == null && it.start > cutoff }
+                    val open = cache.calls.filter { it.end == null && it.start > 0L }
                     if (open.isNotEmpty()) {
-                        sheet.showProgress("looking at open calls…", null)
+                        sheet.showProgress("checking open calls…", null)
                         for (item in open) {
                             if (controller.cancelled) return@execute
                             try {
@@ -206,10 +205,8 @@ class CallStats : Plugin() {
         }
     }
 
-    companion object {
-        private const val DAY = 86_400_000L
-    }
 }
+
 
 class ScanController {
     @Volatile

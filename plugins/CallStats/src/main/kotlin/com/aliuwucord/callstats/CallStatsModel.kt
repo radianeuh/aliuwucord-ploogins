@@ -133,13 +133,13 @@ object CallStatsCalculator {
             }
             .sortedBy { it.start }
 
-        val ongoing = raw
-            .filter { it.end == null && it.start > 0L && now - it.start <= 7L * DAY }
-            .maxByOrNull { it.start }
-            ?.let {
-                val duration = (now - it.start).coerceAtLeast(0L)
-                OngoingCall(it.start, duration, it.people)
-            }
+        val open = raw.filter { it.end == null && it.start > 0L }
+        val ongoing = open.maxByOrNull { it.start }?.let { candidate ->
+            val hasLaterCall = raw.any { it.id != candidate.id && it.start > candidate.start }
+            if (hasLaterCall) null else OngoingCall(candidate.start,
+                (now - candidate.start).coerceAtLeast(0L),
+                candidate.people)
+        }
 
         if (completed.isEmpty() && ongoing == null) return null
 
@@ -212,7 +212,8 @@ object CallStatsCalculator {
             callCount = all.size,
             avgPerDayMs = total / days,
             avgCallMs = total / all.size,
-            avgPeople = if (peopleSource.isEmpty()) 0.0 else peopleSource.sumOf { it.people }.toDouble() / peopleSource.size,
+            avgPeople = if (peopleSource.isEmpty()) 0.0 else peopleSource.sumOf { it.people }
+                .toDouble() / peopleSource.size,
             longestMs = longest.duration,
             longestDate = CallStatsFormat.date(longest.start),
             firstDate = CallStatsFormat.date(first),
